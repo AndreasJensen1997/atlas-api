@@ -32,7 +32,6 @@ public class AuthController implements EndpointGroup {
     // ===== Entity Operations =====
 
     public void register(Context ctx) {
-
         try {
             RegisterRequestDTO dto = ctx.bodyAsClass(RegisterRequestDTO.class);
             User registeredUser = userService.registerUser(dto);

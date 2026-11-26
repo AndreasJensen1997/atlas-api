@@ -1,0 +1,95 @@
+
+
+### 1a. Opret bruger 1
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Anna",
+  "email": "anna@email.dk",
+  "password": "Hemmeligt1!",
+  "passwordCheck": "Hemmeligt1!"
+}
+
+### 1b. Opret bruger 2
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Bo",
+  "email": "bo@email.dk",
+  "password": "Hemmeligt1!",
+  "passwordCheck": "Hemmeligt1!"
+}
+
+### 1c. Opret Admin
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@email.dk",
+  "password": "Hemmeligt1!",
+  "passwordCheck": "Hemmeligt1!"
+}
+
+
+### ------------------------------------------------------------
+
+### 2a. Log ind som bruger 1
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "anna@email.dk",
+  "password": "Hemmeligt1!"
+}
+
+> {% client.global.set("tokenA", response.body.token); %}
+
+### 2b. Log ind som bruger 2
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "bo@email.dk",
+  "password": "Hemmeligt1!"
+}
+
+> {% client.global.set("tokenB", response.body.token); %}
+
+### 2c. Log ind som Admin
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@email.dk",
+  "password": "Hemmeligt1!"
+}
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+
+### 3a. åben forbindelse for bruger 1
+### Prod: skift til wss://atlas.andreasjensen.dk/ws/notifications?token={{tokenA}}
+WEBSOCKET {{ws}}/ws/notifications?token={{tokenA}}
+### 3b. Åben forbindelse for bruger 2
+WEBSOCKET {{ws}}/ws/notifications?token={{tokenB}}
+
+
+### 4. Admin opretter en devlog  →  begge brugere får en notifikation
+POST {{url}}/devlogs
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Atlas version 3",
+  "subtitle": "Første udgave er live",
+  "content": "Man kan nu få notifikationer live.",
+  "createdAt": "2026-11-04"
+}
+
+
+### 5. Notifikation bliver gemt i DB
+GET {{url}}/notifications
+Authorization: Bearer {{tokenA}}

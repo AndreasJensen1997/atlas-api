@@ -6,12 +6,17 @@ import app.services.UserService;
 import io.javalin.http.Context;
 import lombok.extern.slf4j.Slf4j;
 import io.javalin.http.HttpStatus;
-
+import io.javalin.http.HandlerType;
 
 @Slf4j
 public class SecurityFilter {
 
     public static void verifyToken(Context ctx, UserService userService) {
+
+        if (ctx.method() == HandlerType.OPTIONS) {
+            return; // preflight har aldrig et token
+        }
+
         if (ctx.path().startsWith("/api/v1/auth/")) {
             return;
         }

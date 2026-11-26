@@ -218,7 +218,7 @@ public class ApplicationConfig implements EndpointGroup {
 
         }));
 
-        // CORS:
+        // ===== CORS =====
         javalinConfig.bundledPlugins.enableCors(cors -> cors.addRule(rule -> {
             rule.allowHost("http://localhost:5173");
         }));

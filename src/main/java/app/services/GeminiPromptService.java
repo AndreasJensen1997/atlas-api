@@ -75,7 +75,7 @@ public class GeminiPromptService {
         String jsonBody = null;
         jsonBody = objectMapper.writeValueAsString(body);
 
-        String model = "gemini-3.5-flash-lite";
+        String model = "gemini-2.5-flash-lite";
         String endpoint =
                 "https://generativelanguage.googleapis.com/v1beta/models/"
                         + model

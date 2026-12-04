@@ -68,14 +68,13 @@ public class GeminiPromptService {
                         Map.of("parts", List.of(
                                 Map.of("text", prompt)))),
                 "generationConfig", Map.of(
-                        "responseMimeType", "application/json",
                         "maxOutputTokens", 300)
         );
 
         String jsonBody = null;
         jsonBody = objectMapper.writeValueAsString(body);
 
-        String model = "gemini-2.5-flash-lite";
+        String model = "gemini-3.5-flash-lite";
         String endpoint =
                 "https://generativelanguage.googleapis.com/v1beta/models/"
                         + model
@@ -89,21 +88,39 @@ public class GeminiPromptService {
                 .timeout(Duration.ofSeconds(20))
                 .build();
 
-        HttpResponse<String> response;
-        try {
-            response = HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (HttpTimeoutException e) {
-            throw new ApiException(HttpStatus.GATEWAY_TIMEOUT, "The AI service took too long to respond");
-        } catch (IOException e) {
-            throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not reach the AI service", e);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The request was interrupted");
+        HttpResponse<String> response = null;
+        int status = 0;
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            try {
+                response = HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+            } catch (HttpTimeoutException e) {
+                throw new ApiException(HttpStatus.GATEWAY_TIMEOUT, "The AI service took too long to respond");
+            } catch (IOException e) {
+                throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not reach the AI service", e);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The request was interrupted");
+            }
+
+            status = response.statusCode();
+
+            // Only retry when Google says "overloaded" (503). Everything else is final.
+            if (status != 503 || attempt == 3) {
+                break;
+            }
+
+            try {
+                Thread.sleep(1500L * attempt);   // wait 1.5s, then 3s
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The request was interrupted");
+            }
         }
 
-        int status = response.statusCode();
-        if (status == 429) {
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The AI service is busy right now, try again later");
+        if (status == 429 || status == 503) {
+            log.warn("Gemini is busy (status {}): {}", status, response.body());
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The AI service is busy right now, try again in a moment");
         }
         if (status != 200) {
             log.error("Gemini returned status {}: {}", status, response.body());

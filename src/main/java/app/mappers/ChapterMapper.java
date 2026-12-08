@@ -18,6 +18,7 @@ public class ChapterMapper implements IMapper<ChapterRequestDTO, ChapterResponse
                 .startDate(dto.startDate())
                 .endDate(dto.endDate())
                 .visibility(dto.visibility())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
 
@@ -36,8 +37,8 @@ public class ChapterMapper implements IMapper<ChapterRequestDTO, ChapterResponse
                 chapter.getEndDate(),
                 chapter.getCreatedAt(),
                 chapter.getUpdatedAt(),
-                chapter.getVisibility()
-
+                chapter.getVisibility(),
+                chapter.getImageUrl()
         );
     }
 }

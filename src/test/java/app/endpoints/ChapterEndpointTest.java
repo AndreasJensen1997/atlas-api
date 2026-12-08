@@ -86,7 +86,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -162,7 +163,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .header("Authorization", userToken)
@@ -211,7 +213,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .contentType(ContentType.JSON)
@@ -231,7 +234,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .header("Authorization", userToken)
@@ -305,7 +309,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .contentType(ContentType.JSON)
@@ -326,7 +331,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .header("Authorization", userToken)
@@ -348,7 +354,8 @@ public class ChapterEndpointTest {
                 "Test content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
         given()
                 .header("Authorization", userToken)

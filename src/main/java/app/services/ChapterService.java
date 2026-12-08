@@ -19,19 +19,25 @@ public class ChapterService {
     private final ChapterDAO chapterDAO;
     private final UserService userService;
     private final ChapterMapper chapterMapper;
+    private final ImageService imageService;
 
     // ===== Constructor =====
 
-    public ChapterService(ChapterDAO chapterDAO, UserService userService, ChapterMapper chapterMapper) {
+    public ChapterService(ChapterDAO chapterDAO, UserService userService, ChapterMapper chapterMapper,
+                          ImageService imageService) {
         this.chapterDAO = chapterDAO;
         this.userService = userService;
         this.chapterMapper = chapterMapper;
+        this.imageService = imageService;
     }
 
 
     public Chapter createChapter(ChapterRequestDTO dto, int userId) {
+        String imageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         User owner = userService.getById(userId);
         Chapter newChapter = chapterMapper.toEntity(dto, owner);
+        newChapter.setImageUrl(imageUrl);
         return chapterDAO.create(newChapter);
     }
 
@@ -66,14 +72,24 @@ public class ChapterService {
     public Chapter update(Integer chapterId, ChapterRequestDTO dto, int userId) {
         Chapter chapter = getById(chapterId, userId);
 
+        String oldImageUrl = chapter.getImageUrl();
+        String newImageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         chapter.setTitle(dto.title());
         chapter.setSubtitle(dto.subtitle());
         chapter.setContent(dto.content());
         chapter.setStartDate(dto.startDate());
         chapter.setEndDate(dto.endDate());
         chapter.setVisibility(dto.visibility());
+        chapter.setImageUrl(newImageUrl);
 
-        return chapterDAO.update(chapter);
+        Chapter updated = chapterDAO.update(chapter);
+
+        // The image was replaced or removed: the old file is no longer used by anything
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+            imageService.deleteQuietly(oldImageUrl);
+        }
+        return updated;
     }
 
     // ===== Delete =====
@@ -82,5 +98,6 @@ public class ChapterService {
         Chapter chapter = getById(chapterId, userId);
 
         chapterDAO.delete(chapter.getId());
+        imageService.deleteQuietly(chapter.getImageUrl());
     }
 }

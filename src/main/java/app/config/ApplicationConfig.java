@@ -38,6 +38,7 @@ public class ApplicationConfig implements EndpointGroup {
     AuthController authController;
     GeminiPromptController geminiPromptController;
     ChapterController chapterController;
+    ImageController imageController;
     MemoryController memoryController;
     StoryController storyController;
     ArtifactController artifactController;
@@ -86,11 +87,16 @@ public class ApplicationConfig implements EndpointGroup {
         GeminiPromptService geminiPromptService = new GeminiPromptService(geminiPromptDAO, userService);
         geminiPromptController = new GeminiPromptController(geminiPromptService);
 
+        // ===== Image =====
+
+        ImageService imageService = new ImageService();
+        imageController = new ImageController(imageService);
+
         // ===== Chapter =====
 
         ChapterDAO chapterDAO = new ChapterDAO(emf);
         ChapterMapper chapterMapper = new ChapterMapper();
-        ChapterService chapterService = new ChapterService(chapterDAO, userService, chapterMapper);
+        ChapterService chapterService = new ChapterService(chapterDAO, userService, chapterMapper, imageService);
         chapterController = new ChapterController(chapterService, chapterMapper);
 
         // ===== Story =====
@@ -192,6 +198,7 @@ public class ApplicationConfig implements EndpointGroup {
         path("api/v1", () -> {
             authController.addEndpoints();
             geminiPromptController.addEndpoints();
+            imageController.addEndpoints();
             chapterController.addEndpoints();
             memoryController.addEndpoints();
             storyController.addEndpoints();
@@ -208,6 +215,9 @@ public class ApplicationConfig implements EndpointGroup {
             notificationController.addEndpoints();
         });
 
+        // Images are served outside /api, so <img src> works without an Authorization header
+        imageController.addPublicEndpoints();
+
         notificationSocketController.addEndpoints(); 
     }
 
@@ -217,6 +227,10 @@ public class ApplicationConfig implements EndpointGroup {
             mapper.registerModule(new JavaTimeModule());
 
         }));
+
+        // ===== Uploads =====
+        // Default max request size is 1 MB. Images can be up to ImageService.MAX_BYTES (10 MB).
+        javalinConfig.http.maxRequestSize = ImageService.MAX_BYTES + 1_000_000L;
 
         // ===== CORS =====
         javalinConfig.bundledPlugins.enableCors(cors -> cors.addRule(rule -> {

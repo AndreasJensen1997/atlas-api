@@ -12,5 +12,6 @@ public record ChapterResponseDTO(
         LocalDate endDate,
         LocalDate createdAt,
         LocalDate updatedAt,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {}

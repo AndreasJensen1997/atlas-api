@@ -46,6 +46,10 @@ public class Chapter implements LinkableEntity {
     @Setter
     private Visibility visibility;
 
+    // URL path to the chapter's image, e.g. "/uploads/3/<uuid>.jpg". Null = no image.
+    @Setter
+    private String imageUrl;
+
     // ===== LinkableEntity =====
 
     @Override

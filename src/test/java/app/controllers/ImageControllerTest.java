@@ -4,7 +4,8 @@ import app.exceptions.ApiException;
 import app.services.ImageService;
 import io.javalin.Javalin;
 import io.javalin.http.HttpStatus;
-import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,7 @@ class ImageControllerTest {
     Path tempDir;
 
     private Javalin app;
+    private RequestSpecification spec;
 
     @BeforeEach
     void setUp() {
@@ -47,8 +49,13 @@ class ImageControllerTest {
                 ctx.status(e.getStatusCode()).json(Map.of("status", e.getStatusCode(), "error", e.getMessage())));
         app.start(0);
 
-        RestAssured.baseURI = "http://localhost";
-        RestAssured.port = app.port();
+        // Own request spec instead of the global RestAssured settings. Other test classes set
+        // RestAssured.basePath = "/api/v1" globally and never reset it, which would break our URLs.
+        spec = new RequestSpecBuilder()
+                .setBaseUri("http://localhost")
+                .setPort(app.port())
+                .setBasePath("")
+                .build();
     }
 
     @AfterEach
@@ -58,14 +65,14 @@ class ImageControllerTest {
 
     @Test
     void upload_Png_Gives201_AndFileCanBeFetchedWithoutToken() {
-        String url = given()
+        String url = given(spec)
                 .multiPart("image", "photo.png", PNG, "image/png")
                 .when().post("/api/v1/images")
                 .then().statusCode(201)
                 .body("url", matchesPattern("^/uploads/4/[0-9a-f-]{36}\\.png$"))
                 .extract().path("url");
 
-        byte[] served = given()
+        byte[] served = given(spec)
                 .when().get(url)
                 .then().statusCode(200)
                 .contentType("image/png")
@@ -78,7 +85,7 @@ class ImageControllerTest {
 
     @Test
     void upload_NotAnImage_Gives400() {
-        given()
+        given(spec)
                 .multiPart("image", "evil.png", "<html>hi</html>".getBytes(), "image/png")
                 .when().post("/api/v1/images")
                 .then().statusCode(400)
@@ -87,7 +94,7 @@ class ImageControllerTest {
 
     @Test
     void upload_WrongFieldName_Gives400() {
-        given()
+        given(spec)
                 .multiPart("file", "photo.png", PNG, "image/png")
                 .when().post("/api/v1/images")
                 .then().statusCode(400)
@@ -99,7 +106,7 @@ class ImageControllerTest {
         byte[] big = new byte[3 * 1024 * 1024];
         System.arraycopy(PNG, 0, big, 0, PNG.length);
 
-        given()
+        given(spec)
                 .multiPart("image", "big.png", big, "image/png")
                 .when().post("/api/v1/images")
                 .then().statusCode(201);
@@ -107,7 +114,7 @@ class ImageControllerTest {
 
     @Test
     void serve_UnknownOrMaliciousPath_Gives404() {
-        given().when().get("/uploads/4/3f2a9c1e-1111-2222-3333-444455556666.png").then().statusCode(404);
-        given().when().get("/uploads/4/..%2F..%2Fetc%2Fpasswd").then().statusCode(404);
+        given(spec).when().get("/uploads/4/3f2a9c1e-1111-2222-3333-444455556666.png").then().statusCode(404);
+        given(spec).when().get("/uploads/4/..%2F..%2Fetc%2Fpasswd").then().statusCode(404);
     }
 }

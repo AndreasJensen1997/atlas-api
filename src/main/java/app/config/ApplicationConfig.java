@@ -103,14 +103,14 @@ public class ApplicationConfig implements EndpointGroup {
 
         StoryDAO storyDAO = new StoryDAO(emf);
         StoryMapper storyMapper = new StoryMapper();
-        StoryService storyService = new StoryService(storyDAO, userService, storyMapper);
+        StoryService storyService = new StoryService(storyDAO, userService, storyMapper, imageService);
         storyController = new StoryController(storyService, storyMapper);
 
         // ===== Memory =====
 
         MemoryDAO memoryDAO = new MemoryDAO(emf);
         MemoryMapper memoryMapper = new MemoryMapper();
-        MemoryService memoryService = new MemoryService(memoryDAO, userService, memoryMapper);
+        MemoryService memoryService = new MemoryService(memoryDAO, userService, memoryMapper, imageService);
         memoryController = new MemoryController(memoryService, memoryMapper);
 
         // ===== Artifact type =====
@@ -123,21 +123,21 @@ public class ApplicationConfig implements EndpointGroup {
 
         ArtifactDAO artifactDAO = new ArtifactDAO(emf);
         ArtifactMapper artifactMapper = new ArtifactMapper();
-        ArtifactService artifactService = new ArtifactService(artifactDAO, userService, artifactTypeService, artifactMapper);
+        ArtifactService artifactService = new ArtifactService(artifactDAO, userService, artifactTypeService, artifactMapper, imageService);
         artifactController = new ArtifactController(artifactService, artifactMapper);
 
         // ===== Person =====
 
         PersonDAO personDAO = new PersonDAO(emf);
         PersonMapper personMapper = new PersonMapper();
-        PersonService personService = new PersonService(personDAO, userService, personMapper);
+        PersonService personService = new PersonService(personDAO, userService, personMapper, imageService);
         personController = new PersonController(personService, personMapper);
 
         // ===== Place =====
 
         PlaceDAO placeDAO = new PlaceDAO(emf);
         PlaceMapper placeMapper = new PlaceMapper();
-        PlaceService placeService = new PlaceService(placeDAO, userService, placeMapper);
+        PlaceService placeService = new PlaceService(placeDAO, userService, placeMapper, imageService);
         placeController = new PlaceController(placeService, placeMapper);
 
 

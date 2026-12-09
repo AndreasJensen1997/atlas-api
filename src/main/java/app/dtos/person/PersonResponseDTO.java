@@ -13,6 +13,7 @@ public record PersonResponseDTO(
         Relation relation,
         Visibility visibility,
         LocalDate createdAt,
-        LocalDate updatedAt
+        LocalDate updatedAt,
+        String imageUrl
 ) {
 }

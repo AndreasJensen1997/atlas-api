@@ -17,20 +17,26 @@ public class PersonService {
     private final PersonDAO personDAO;
     private final UserService userService;
     private final PersonMapper personMapper;
+    private final ImageService imageService;
 
     // ===== Constructor =====
 
-    public PersonService(PersonDAO personDAO, UserService userService, PersonMapper personMapper) {
+    public PersonService(PersonDAO personDAO, UserService userService, PersonMapper personMapper,
+                         ImageService imageService) {
         this.personDAO = personDAO;
         this.userService = userService;
         this.personMapper = personMapper;
+        this.imageService = imageService;
     }
 
     // ===== Create =====
 
     public Person createPerson(PersonRequestDTO dto, int userId) {
+        String imageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         User owner = userService.getById(userId);
         Person newPerson = personMapper.toEntity(dto, owner);
+        newPerson.setImageUrl(imageUrl);
 
         return personDAO.create(newPerson);
     }
@@ -65,13 +71,23 @@ public class PersonService {
     public Person update(Integer personId, PersonRequestDTO dto, int userId) {
         Person person = getById(personId,userId);
 
+        String oldImageUrl = person.getImageUrl();
+        String newImageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         person.setName(dto.name());
         person.setSubtitle(dto.subtitle());
         person.setContent(dto.content());
         person.setRelation(dto.relation());
         person.setVisibility(dto.visibility());
+        person.setImageUrl(newImageUrl);
 
-        return personDAO.update(person);
+        Person updated = personDAO.update(person);
+
+        // The image was replaced or removed: the old file is no longer used by anything
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+            imageService.deleteQuietly(oldImageUrl);
+        }
+        return updated;
     }
 
     // ===== Delete =====
@@ -79,5 +95,6 @@ public class PersonService {
     public void delete(Integer personId, int userId) {
         Person person = getById(personId, userId);
         personDAO.delete(person.getId());
+        imageService.deleteQuietly(person.getImageUrl());
     }
 }

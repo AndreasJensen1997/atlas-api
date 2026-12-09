@@ -17,6 +17,7 @@ public class PersonMapper implements IMapper<PersonRequestDTO, PersonResponseDTO
                 .content(dto.content())
                 .relation(dto.relation())
                 .visibility(dto.visibility())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
     }
@@ -33,6 +34,7 @@ public class PersonMapper implements IMapper<PersonRequestDTO, PersonResponseDTO
                 person.getRelation(),
                 person.getVisibility(),
                 person.getCreatedAt(),
-                person.getUpdatedAt());
+                person.getUpdatedAt(),
+                person.getImageUrl());
     }
 }

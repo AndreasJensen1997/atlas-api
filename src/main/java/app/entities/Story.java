@@ -33,6 +33,10 @@ public class Story implements LinkableEntity {
     @Column(columnDefinition = "TEXT")
     String content;
 
+    // URL of an uploaded image, e.g. /uploads/12/<uuid>.png (the file itself lives on disk)
+    @Setter
+    private String imageUrl;
+
     @Setter
     LocalDate startDate;
 

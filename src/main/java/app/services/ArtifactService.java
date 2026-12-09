@@ -19,22 +19,28 @@ public class ArtifactService {
     private final UserService userService;
     private final ArtifactTypeService artifactTypeService;
     private final ArtifactMapper artifactMapper;
+    private final ImageService imageService;
 
     // ===== Constructor =====
 
-    public ArtifactService(ArtifactDAO artifactDAO, UserService userService,ArtifactTypeService artifactTypeService, ArtifactMapper artifactMapper) {
+    public ArtifactService(ArtifactDAO artifactDAO, UserService userService,ArtifactTypeService artifactTypeService, ArtifactMapper artifactMapper,
+                         ImageService imageService) {
         this.artifactDAO = artifactDAO;
         this.userService = userService;
         this.artifactTypeService = artifactTypeService;
         this.artifactMapper = artifactMapper;
+        this.imageService = imageService;
     }
 
     // ===== Create =====
 
     public Artifact createArtifact(ArtifactRequestDTO dto, int userId) {
+        String imageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         User owner = userService.getById(userId);
         ArtifactType resolvedType = artifactTypeService.resolveArtifactType(dto.artifactType(), owner);
         Artifact newArtifact = artifactMapper.toEntity(dto, owner);
+        newArtifact.setImageUrl(imageUrl);
         newArtifact.setArtifactType(resolvedType);
 
         return artifactDAO.create(newArtifact);
@@ -70,16 +76,26 @@ public class ArtifactService {
     public Artifact update(Integer artifactId, ArtifactRequestDTO dto, int userId) {
         Artifact artifact = getById(artifactId, userId);
 
+        String oldImageUrl = artifact.getImageUrl();
+        String newImageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         artifact.setTitle(dto.title());
         artifact.setSubtitle(dto.subtitle());
         artifact.setContent(dto.content());
         artifact.setVisibility(dto.visibility());
+        artifact.setImageUrl(newImageUrl);
 
         if (dto.artifactType() != null) {
             artifact.setArtifactType(artifactTypeService.resolveArtifactType(dto.artifactType(), artifact.getUser()));
         }
 
-        return artifactDAO.update(artifact);
+        Artifact updated = artifactDAO.update(artifact);
+
+        // The image was replaced or removed: the old file is no longer used by anything
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+            imageService.deleteQuietly(oldImageUrl);
+        }
+        return updated;
     }
 
     // ===== Delete =====
@@ -88,5 +104,6 @@ public class ArtifactService {
         Artifact artifact = getById(artifactId, userId);
 
         artifactDAO.delete(artifact.getId());
+        imageService.deleteQuietly(artifact.getImageUrl());
     }
 }

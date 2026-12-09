@@ -8,6 +8,7 @@ public record PersonRequestDTO(
         String content,
         String subtitle,
         Relation relation,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {
 }

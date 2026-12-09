@@ -85,7 +85,8 @@ public class PlaceEndpointTest {
                 "59th to 110th St",
                 "New York",
                 "USA",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -163,7 +164,8 @@ public class PlaceEndpointTest {
                 "Updated Address",
                 "Copenhagen",
                 "Denmark",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -215,7 +217,8 @@ public class PlaceEndpointTest {
                 "Test Address",
                 "Test City",
                 "Test Country",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -238,7 +241,8 @@ public class PlaceEndpointTest {
                 "",
                 "",
                 "",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -311,7 +315,8 @@ public class PlaceEndpointTest {
                 "Address",
                 "City",
                 "Country",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -334,7 +339,8 @@ public class PlaceEndpointTest {
                 "",
                 "",
                 "",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -358,7 +364,8 @@ public class PlaceEndpointTest {
                 "Address",
                 "City",
                 "Country",
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()

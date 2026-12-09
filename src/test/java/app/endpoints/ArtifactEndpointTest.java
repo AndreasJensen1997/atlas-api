@@ -82,7 +82,8 @@ public class ArtifactEndpointTest {
                 "New Subtitle",
                 "New Content",
                 Visibility.PUBLIC,
-                seeded.artifact1().getArtifactType()
+                seeded.artifact1().getArtifactType(),
+                null
         );
 
         given()
@@ -103,7 +104,7 @@ public class ArtifactEndpointTest {
 
         ArtifactRequestDTO dto = new ArtifactRequestDTO(
                 "My own album", "sub", "content", Visibility.PRIVATE,
-                ArtifactType.builder().name("Music").build());
+                ArtifactType.builder().name("Music").build(), null);
 
         given().header("Authorization", user2Token)
                 .contentType(ContentType.JSON).body(dto)
@@ -170,7 +171,8 @@ public class ArtifactEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 Visibility.PUBLIC,
-                ArtifactType.builder().name("tøj").build()
+                ArtifactType.builder().name("tøj").build(),
+                null
         );
 
         given()
@@ -188,7 +190,7 @@ public class ArtifactEndpointTest {
         int expectedTypeId = seeded.musicType().getId();
         ArtifactRequestDTO dto = new ArtifactRequestDTO(
                 "Updated", "sub", "content", Visibility.PRIVATE,
-                ArtifactType.builder().name("music").build());
+                ArtifactType.builder().name("music").build(), null);
 
         given().header("Authorization", userToken)
                 .contentType(ContentType.JSON).body(dto)
@@ -232,7 +234,8 @@ public class ArtifactEndpointTest {
                 "Test Subtitle",
                 "Test Content",
                 Visibility.PUBLIC,
-                ArtifactType.builder().name("test type").build()
+                ArtifactType.builder().name("test type").build(),
+                null
 
         );
 
@@ -252,7 +255,8 @@ public class ArtifactEndpointTest {
                 "",
                 "Test Content",
                 Visibility.PUBLIC,
-                ArtifactType.builder().name("").build()
+                ArtifactType.builder().name("").build(),
+                null
 
         );
 
@@ -270,7 +274,7 @@ public class ArtifactEndpointTest {
     void createArtifact_BlankTypeName_BadRequest() {
         ArtifactRequestDTO dto = new ArtifactRequestDTO(
                 "Valid title", "Valid subtitle", "content", Visibility.PRIVATE,
-                ArtifactType.builder().name("   ").build());
+                ArtifactType.builder().name("   ").build(), null);
 
         given().header("Authorization", userToken)
                 .contentType(ContentType.JSON).body(dto)
@@ -333,6 +337,7 @@ public class ArtifactEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 Visibility.PUBLIC,
+                null,
                 null
         );
 
@@ -352,7 +357,8 @@ public class ArtifactEndpointTest {
                 "",
                 "Updated Content",
                 Visibility.PUBLIC,
-                ArtifactType.builder().name("").build()
+                ArtifactType.builder().name("").build(),
+                null
 
         );
 
@@ -373,7 +379,8 @@ public class ArtifactEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 Visibility.PUBLIC,
-                ArtifactType.builder().name("updated type").build()
+                ArtifactType.builder().name("updated type").build(),
+                null
 
         );
 
@@ -392,7 +399,7 @@ public class ArtifactEndpointTest {
         String user2Token = "Bearer " + JWTToken.generateToken(seeded.user2().getId());
         ArtifactRequestDTO dto = new ArtifactRequestDTO(
                 "Hijack", "sub", "content", Visibility.PRIVATE,
-                ArtifactType.builder().name("tøj").build());
+                ArtifactType.builder().name("tøj").build(), null);
 
         given().header("Authorization", user2Token)
                 .contentType(ContentType.JSON).body(dto)

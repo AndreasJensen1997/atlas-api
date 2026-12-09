@@ -12,5 +12,6 @@ public record MemoryResponseDTO(
         LocalDate date,
         LocalDate createdAt,
         LocalDate updatedAt,
-        Visibility visibility) {
+        Visibility visibility,
+        String imageUrl) {
 }

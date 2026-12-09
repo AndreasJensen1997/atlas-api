@@ -13,6 +13,7 @@ public record ArtifactResponseDTO(
         LocalDate createdAt,
         LocalDate updatedAt,
         Visibility visibility,
-        ArtifactType artifactType
+        ArtifactType artifactType,
+        String imageUrl
 ) {
 }

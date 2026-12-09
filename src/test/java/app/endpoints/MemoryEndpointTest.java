@@ -84,7 +84,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -160,7 +161,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -210,7 +212,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -231,7 +234,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -301,7 +305,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -322,7 +327,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -344,7 +350,8 @@ public class MemoryEndpointTest {
                 LocalDate.of(2021, 5, 10),
                 LocalDate.now(),
                 LocalDate.now(),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()

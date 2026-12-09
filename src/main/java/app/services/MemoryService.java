@@ -18,20 +18,26 @@ public class MemoryService {
     private final MemoryDAO memoryDAO;
     private final UserService userService;
     private final MemoryMapper memoryMapper;
+    private final ImageService imageService;
 
     // ===== Constructor =====
 
-    public MemoryService(MemoryDAO memoryDAO, UserService userService, MemoryMapper memoryMapper) {
+    public MemoryService(MemoryDAO memoryDAO, UserService userService, MemoryMapper memoryMapper,
+                         ImageService imageService) {
         this.memoryDAO = memoryDAO;
         this.userService = userService;
         this.memoryMapper = memoryMapper;
+        this.imageService = imageService;
     }
 
     // ===== Create =====
 
     public Memory createMemory(MemoryRequestDTO dto, int userId) {
+        String imageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         User owner = userService.getById(userId);
         Memory newMemory = memoryMapper.toEntity(dto, owner);
+        newMemory.setImageUrl(imageUrl);
         return memoryDAO.create(newMemory);
     }
 
@@ -65,13 +71,23 @@ public class MemoryService {
     public Memory update(Integer memoryId, MemoryRequestDTO dto, int userId) {
         Memory memory = getById(memoryId, userId);
 
+        String oldImageUrl = memory.getImageUrl();
+        String newImageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         memory.setTitle(dto.title());
         memory.setSubtitle(dto.subtitle());
         memory.setContent(dto.content());
         memory.setDate(dto.date());
         memory.setVisibility(dto.visibility());
+        memory.setImageUrl(newImageUrl);
 
-        return memoryDAO.update(memory);
+        Memory updated = memoryDAO.update(memory);
+
+        // The image was replaced or removed: the old file is no longer used by anything
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+            imageService.deleteQuietly(oldImageUrl);
+        }
+        return updated;
     }
 
     // ===== Delete =====
@@ -79,5 +95,6 @@ public class MemoryService {
     public void delete(Integer memoryId, int userId) {
         Memory memory = getById(memoryId, userId);
         memoryDAO.delete(memory.getId());
+        imageService.deleteQuietly(memory.getImageUrl());
     }
 }

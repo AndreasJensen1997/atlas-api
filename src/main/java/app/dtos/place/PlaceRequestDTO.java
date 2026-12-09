@@ -11,6 +11,7 @@ public record PlaceRequestDTO(
         String address,
         String city,
         String country,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {
 }

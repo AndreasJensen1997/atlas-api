@@ -78,7 +78,8 @@ public class ArtifactTypeEndpointTest {
                 "Subtitle",
                 "Content",
                 Visibility.PRIVATE,
-                ArtifactType.builder().name(typeName).build()
+                ArtifactType.builder().name(typeName).build(),
+                null
         );
 
         given()

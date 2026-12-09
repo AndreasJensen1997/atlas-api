@@ -21,6 +21,7 @@ public class PlaceMapper implements IMapper<PlaceRequestDTO, PlaceResponseDTO, P
                 .city(dto.city())
                 .country(dto.country())
                 .visibility(dto.visibility())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
     }
@@ -41,6 +42,7 @@ public class PlaceMapper implements IMapper<PlaceRequestDTO, PlaceResponseDTO, P
                 place.getCountry(),
                 place.getCreatedAt(),
                 place.getUpdatedAt(),
-                place.getVisibility());
+                place.getVisibility(),
+                place.getImageUrl());
     }
 }

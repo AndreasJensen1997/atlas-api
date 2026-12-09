@@ -11,5 +11,6 @@ public record MemoryRequestDTO(
         LocalDate date,
         LocalDate createdAt,
         LocalDate updatedAt,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {}

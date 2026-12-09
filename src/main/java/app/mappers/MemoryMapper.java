@@ -17,6 +17,7 @@ public class MemoryMapper implements IMapper<MemoryRequestDTO, MemoryResponseDTO
                 .content(dto.content())
                 .date(dto.date())
                 .visibility(dto.visibility())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
 
@@ -34,8 +35,8 @@ public class MemoryMapper implements IMapper<MemoryRequestDTO, MemoryResponseDTO
                 memory.getDate(),
                 memory.getCreatedAt(),
                 memory.getUpdatedAt(),
-                memory.getVisibility()
-
+                memory.getVisibility(),
+                memory.getImageUrl()
         );
     }
 }

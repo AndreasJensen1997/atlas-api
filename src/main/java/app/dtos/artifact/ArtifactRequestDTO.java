@@ -8,6 +8,7 @@ public record ArtifactRequestDTO(
         String subtitle,
         String content,
         Visibility visibility,
-        ArtifactType artifactType
+        ArtifactType artifactType,
+        String imageUrl
 ) {
 }

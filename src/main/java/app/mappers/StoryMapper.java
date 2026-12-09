@@ -18,6 +18,7 @@ public class StoryMapper implements IMapper<StoryRequestDTO, StoryResponseDTO, S
                 .startDate(dto.startDate())
                 .endDate(dto.endDate())
                 .visibility(dto.visibility())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
 
@@ -36,8 +37,8 @@ public class StoryMapper implements IMapper<StoryRequestDTO, StoryResponseDTO, S
                 story.getEndDate(),
                 story.getCreatedAt(),
                 story.getUpdatedAt(),
-                story.getVisibility()
-
+                story.getVisibility(),
+                story.getImageUrl()
         );
     }
 }

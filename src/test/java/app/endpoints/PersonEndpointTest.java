@@ -82,7 +82,8 @@ public class PersonEndpointTest {
                 "Close friend from university",
                 "my best friend",
                 Relation.FATHER,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -156,7 +157,8 @@ public class PersonEndpointTest {
                 "Updated Content Description",
                 "my mother",
                 Relation.MOTHER,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -204,7 +206,8 @@ public class PersonEndpointTest {
                 "Test Content",
                 "test subtitle",
                 Relation.ADOPTIVE_CHILD,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -223,7 +226,8 @@ public class PersonEndpointTest {
                 "Test Content",
                 "test subtitle",
                 null,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -291,7 +295,8 @@ public class PersonEndpointTest {
                 "Updated Content",
                 "updated subtitle",
                 Relation.MOTHER,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -310,7 +315,8 @@ public class PersonEndpointTest {
                 "Updated Content",
                 "updated subtitle",
                 null,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -330,7 +336,8 @@ public class PersonEndpointTest {
                 "Updated Content",
                 "updated subtitle",
                 Relation.AUNT,
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()

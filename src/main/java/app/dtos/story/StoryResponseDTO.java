@@ -13,5 +13,6 @@ public record StoryResponseDTO(
         LocalDate endDate,
         LocalDate createdAt,
         LocalDate updatedAt,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {}

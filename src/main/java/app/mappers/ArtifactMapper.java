@@ -17,6 +17,7 @@ public class ArtifactMapper implements IMapper<ArtifactRequestDTO, ArtifactRespo
                 .content(dto.content())
                 .visibility(dto.visibility())
                 .artifactType(dto.artifactType())
+                .imageUrl(dto.imageUrl())
                 .user(user)
                 .build();
 
@@ -34,7 +35,8 @@ public class ArtifactMapper implements IMapper<ArtifactRequestDTO, ArtifactRespo
                 artifact.getCreatedAt(),
                 artifact.getUpdatedAt(),
                 artifact.getVisibility(),
-                artifact.getArtifactType()
+                artifact.getArtifactType(),
+                artifact.getImageUrl()
         );
     }
 }

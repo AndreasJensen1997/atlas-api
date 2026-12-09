@@ -83,7 +83,8 @@ public class StoryEndpointTest {
                 "New Story content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -158,7 +159,8 @@ public class StoryEndpointTest {
                 "Updated story content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -207,7 +209,8 @@ public class StoryEndpointTest {
                 "Updated story content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -227,7 +230,8 @@ public class StoryEndpointTest {
                 "",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -296,7 +300,8 @@ public class StoryEndpointTest {
                 "updated content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -316,7 +321,8 @@ public class StoryEndpointTest {
                 "Updated story content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()
@@ -337,7 +343,8 @@ public class StoryEndpointTest {
                 "Updated story content",
                 LocalDate.of(2019, 1, 1),
                 LocalDate.of(2020, 1, 1),
-                Visibility.PUBLIC
+                Visibility.PUBLIC,
+                null
         );
 
         given()

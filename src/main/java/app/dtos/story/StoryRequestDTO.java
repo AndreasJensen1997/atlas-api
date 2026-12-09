@@ -10,5 +10,6 @@ public record StoryRequestDTO(
         String content,
         LocalDate startDate,
         LocalDate endDate,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 ) {}

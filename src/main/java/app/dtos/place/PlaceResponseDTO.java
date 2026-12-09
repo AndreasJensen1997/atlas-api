@@ -16,7 +16,8 @@ public record PlaceResponseDTO(
         String country,
         LocalDate createdAt,
         LocalDate updatedAt,
-        Visibility visibility
+        Visibility visibility,
+        String imageUrl
 
 ) {
 }

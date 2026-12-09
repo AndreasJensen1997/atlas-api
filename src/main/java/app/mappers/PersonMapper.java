@@ -14,6 +14,7 @@ public class PersonMapper implements IMapper<PersonRequestDTO, PersonResponseDTO
 
         return Person.builder()
                 .name(dto.name())
+                .subtitle(dto.subtitle())
                 .content(dto.content())
                 .relation(dto.relation())
                 .visibility(dto.visibility())

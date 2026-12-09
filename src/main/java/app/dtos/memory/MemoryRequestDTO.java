@@ -9,8 +9,6 @@ public record MemoryRequestDTO(
         String subtitle,
         String content,
         LocalDate date,
-        LocalDate createdAt,
-        LocalDate updatedAt,
         Visibility visibility,
         String imageUrl
 ) {}

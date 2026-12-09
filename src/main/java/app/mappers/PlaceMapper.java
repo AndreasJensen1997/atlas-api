@@ -14,6 +14,7 @@ public class PlaceMapper implements IMapper<PlaceRequestDTO, PlaceResponseDTO, P
 
         return Place.builder()
                 .name(dto.name())
+                .subtitle(dto.subtitle())
                 .content(dto.content())
                 .latitude(dto.latitude())
                 .longitude(dto.longitude())

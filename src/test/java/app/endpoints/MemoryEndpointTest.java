@@ -82,8 +82,6 @@ public class MemoryEndpointTest {
                 "New Memory Subtitle",
                 "New Memory Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -159,8 +157,6 @@ public class MemoryEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -210,8 +206,6 @@ public class MemoryEndpointTest {
                 "Test Subtitle",
                 "Test Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -232,8 +226,6 @@ public class MemoryEndpointTest {
                 "",
                 "Test Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -303,8 +295,6 @@ public class MemoryEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -325,8 +315,6 @@ public class MemoryEndpointTest {
                 "",
                 "Updated Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );
@@ -348,8 +336,6 @@ public class MemoryEndpointTest {
                 "Updated Subtitle",
                 "Updated Content",
                 LocalDate.of(2021, 5, 10),
-                LocalDate.now(),
-                LocalDate.now(),
                 Visibility.PUBLIC,
                 null
         );

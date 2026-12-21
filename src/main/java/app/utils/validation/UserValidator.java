@@ -2,6 +2,8 @@ package app.utils.validation;
 
 import app.dtos.user.RegisterRequestDTO;
 import app.dtos.user.UserUpdateDTO;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,6 +69,17 @@ public class UserValidator {
         if (dto == null) {
             errors.add("Update data cannot be null");
             return errors;
+        }
+
+        if (dto.birthDate() != null && !dto.birthDate().isBlank()) {
+            try {
+                LocalDate birthDate = LocalDate.parse(dto.birthDate().trim());
+                if (birthDate.isAfter(LocalDate.now())) {
+                    errors.add("Birth date cannot be in the future");
+                }
+            } catch (DateTimeParseException e) {
+                errors.add("Birth date must look like 2000-01-31");
+            }
         }
 
         checkLength(errors, "Born at", dto.bornAt(), MAX_FIELD_LENGTH);

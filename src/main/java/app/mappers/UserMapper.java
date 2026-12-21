@@ -24,6 +24,7 @@ public class UserMapper {
                 user.getName(),
                 user.getEmail(),
                 user.getRole().toString(),
+                user.getBirthDate() == null ? null : user.getBirthDate().toString(),
                 user.getBornAt(),
                 user.getResidence(),
                 user.getEducation(),

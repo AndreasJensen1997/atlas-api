@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Objects;
@@ -40,6 +41,9 @@ public class User {
     private String password;
 
     // ===== Profile (all optional, filled in from the edit page) =====
+
+    @Setter
+    private LocalDate birthDate;  // date of birth, e.g. 1997-05-14
 
     @Setter
     private String bornAt;        // where you were born, e.g. "Aarhus, Denmark"

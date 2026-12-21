@@ -10,6 +10,7 @@ import app.mappers.UserMapper;
 import app.utils.validation.UserValidator;
 import org.mindrot.jbcrypt.BCrypt;
 import io.javalin.http.HttpStatus;
+import java.time.LocalDate;
 import java.util.List;
 
 public class UserService {
@@ -111,6 +112,9 @@ public class UserService {
         }
 
         // Optional profile fields: null = unchanged, blank = cleared
+        if (dto.birthDate() != null) {
+            user.setBirthDate(dto.birthDate().isBlank() ? null : LocalDate.parse(dto.birthDate().trim()));
+        }
         if (dto.bornAt() != null)     user.setBornAt(cleanOptional(dto.bornAt()));
         if (dto.residence() != null)  user.setResidence(cleanOptional(dto.residence()));
         if (dto.education() != null)  user.setEducation(cleanOptional(dto.education()));

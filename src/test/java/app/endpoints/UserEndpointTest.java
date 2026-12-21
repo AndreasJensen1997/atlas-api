@@ -180,12 +180,13 @@ public class UserEndpointTest {
         int userId = seeded.user1().getId();
 
         UserUpdateDTO profile = new UserUpdateDTO(
-                "Updated Name", "updated.email@test.com",
+                "Updated Name", "updated.email@test.com", "1997-05-14",
                 "Aarhus", "Copenhagen", "Datamatiker", "Student", "Hello!", "/uploads/1/a.jpg");
 
         given().header("Authorization", userToken).contentType(ContentType.JSON).body(profile)
                 .when().put("/users/" + userId)
                 .then().statusCode(HttpStatus.OK.getCode())
+                .body("birthDate", equalTo("1997-05-14"))
                 .body("bornAt", equalTo("Aarhus"))
                 .body("residence", equalTo("Copenhagen"))
                 .body("education", equalTo("Datamatiker"))
@@ -195,12 +196,13 @@ public class UserEndpointTest {
 
         // An empty text clears the field; a field that is left out (null) stays as it was
         UserUpdateDTO cleared = new UserUpdateDTO(
-                "Updated Name", "updated.email@test.com", "", null, null, null, null, null);
+                "Updated Name", "updated.email@test.com", "", "", null, null, null, null, null);
 
         given().header("Authorization", userToken).contentType(ContentType.JSON).body(cleared)
                 .when().put("/users/" + userId)
                 .then().statusCode(HttpStatus.OK.getCode())
-                .body("bornAt", nullValue())
+                .body("birthDate", nullValue())
+                .body("bornAt", equalTo("Aarhus"))
                 .body("residence", equalTo("Copenhagen"));
     }
 

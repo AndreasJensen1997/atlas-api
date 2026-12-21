@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Objects;
@@ -39,24 +40,28 @@ public class User {
     @ToString.Exclude
     private String password;
 
-    // ===== (all optional, filled in from the edit page) =====
+    // ===== Profile (all optional, filled in from the edit page) =====
 
     @Setter
-    private String bornAt;
+    private LocalDate birthDate;  // date of birth, e.g. 1997-05-14
 
     @Setter
-    private String residence;
+    private String bornAt;        // where you were born, e.g. "Aarhus, Denmark"
 
     @Setter
-    private String education;
+    private String residence;     // where you live now
 
     @Setter
-    private String occupation;
+    private String education;     // e.g. "Datamatiker, Cphbusiness"
+
+    @Setter
+    private String occupation;    // e.g. "Student"
 
     @Setter
     @Column(length = 500)
-    private String bio;
+    private String bio;           // a short text about yourself
 
+    // URL path to the profile picture, e.g. "/uploads/3/<uuid>.jpg". Null = no picture.
     @Setter
     private String imageUrl;
 

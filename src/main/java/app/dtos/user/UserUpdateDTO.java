@@ -5,6 +5,7 @@ package app.dtos.user;
 public record UserUpdateDTO(
         String name,
         String email,
+        String birthDate,   // "yyyy-MM-dd". "" clears it
         String bornAt,
         String residence,
         String education,
@@ -14,6 +15,6 @@ public record UserUpdateDTO(
 ) {
     // Only name and email (used by the older tests and callers)
     public UserUpdateDTO(String name, String email) {
-        this(name, email, null, null, null, null, null, null);
+        this(name, email, null, null, null, null, null, null, null);
     }
 }

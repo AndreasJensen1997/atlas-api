@@ -23,7 +23,13 @@ public class UserMapper {
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole().toString()
+                user.getRole().toString(),
+                user.getBornAt(),
+                user.getResidence(),
+                user.getEducation(),
+                user.getOccupation(),
+                user.getBio(),
+                user.getImageUrl()
         );
     }
 }

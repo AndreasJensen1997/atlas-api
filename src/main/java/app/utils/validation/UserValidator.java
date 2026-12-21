@@ -1,6 +1,7 @@
 package app.utils.validation;
 
 import app.dtos.user.RegisterRequestDTO;
+import app.dtos.user.UserUpdateDTO;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,5 +54,33 @@ public class UserValidator {
         }
 
         return errors;
+    }
+
+    // ===== Profile =====
+
+    private static final int MAX_FIELD_LENGTH = 100;
+    private static final int MAX_BIO_LENGTH = 500;
+
+    public static List<String> validateProfile(UserUpdateDTO dto) {
+        List<String> errors = new ArrayList<>();
+
+        if (dto == null) {
+            errors.add("Update data cannot be null");
+            return errors;
+        }
+
+        checkLength(errors, "Born at", dto.bornAt(), MAX_FIELD_LENGTH);
+        checkLength(errors, "Residence", dto.residence(), MAX_FIELD_LENGTH);
+        checkLength(errors, "Education", dto.education(), MAX_FIELD_LENGTH);
+        checkLength(errors, "Occupation", dto.occupation(), MAX_FIELD_LENGTH);
+        checkLength(errors, "Bio", dto.bio(), MAX_BIO_LENGTH);
+
+        return errors;
+    }
+
+    private static void checkLength(List<String> errors, String label, String value, int max) {
+        if (value != null && value.length() > max) {
+            errors.add(label + " is too long (max. " + max + " characters)");
+        }
     }
 }

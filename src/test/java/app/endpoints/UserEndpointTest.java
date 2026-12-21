@@ -176,6 +176,35 @@ public class UserEndpointTest {
     }
 
     @Test
+    void updateUser_profileFields_savedAndCanBeCleared() {
+        int userId = seeded.user1().getId();
+
+        UserUpdateDTO profile = new UserUpdateDTO(
+                "Updated Name", "updated.email@test.com",
+                "Aarhus", "Copenhagen", "Datamatiker", "Student", "Hello!", "/uploads/1/a.jpg");
+
+        given().header("Authorization", userToken).contentType(ContentType.JSON).body(profile)
+                .when().put("/users/" + userId)
+                .then().statusCode(HttpStatus.OK.getCode())
+                .body("bornAt", equalTo("Aarhus"))
+                .body("residence", equalTo("Copenhagen"))
+                .body("education", equalTo("Datamatiker"))
+                .body("occupation", equalTo("Student"))
+                .body("bio", equalTo("Hello!"))
+                .body("imageUrl", equalTo("/uploads/1/a.jpg"));
+
+        // An empty text clears the field; a field that is left out (null) stays as it was
+        UserUpdateDTO cleared = new UserUpdateDTO(
+                "Updated Name", "updated.email@test.com", "", null, null, null, null, null);
+
+        given().header("Authorization", userToken).contentType(ContentType.JSON).body(cleared)
+                .when().put("/users/" + userId)
+                .then().statusCode(HttpStatus.OK.getCode())
+                .body("bornAt", nullValue())
+                .body("residence", equalTo("Copenhagen"));
+    }
+
+    @Test
     void changeEmail_TokenStillWorks() {
         UserUpdateDTO dto = new UserUpdateDTO("Andreas", "new.mail@outlook.dk");
 

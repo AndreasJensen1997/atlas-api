@@ -39,6 +39,28 @@ public class User {
     @ToString.Exclude
     private String password;
 
+    // ===== Profile (all optional, filled in from the edit page) =====
+
+    @Setter
+    private String bornAt;        // where you were born, e.g. "Aarhus, Denmark"
+
+    @Setter
+    private String residence;     // where you live now
+
+    @Setter
+    private String education;     // e.g. "Datamatiker, Cphbusiness"
+
+    @Setter
+    private String occupation;    // e.g. "Student"
+
+    @Setter
+    @Column(length = 500)
+    private String bio;           // a short text about yourself
+
+    // URL path to the profile picture, e.g. "/uploads/3/<uuid>.jpg". Null = no picture.
+    @Setter
+    private String imageUrl;
+
 
     // ===== Relations =====
 

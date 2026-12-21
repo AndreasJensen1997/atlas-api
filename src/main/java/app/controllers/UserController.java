@@ -70,7 +70,7 @@ public class UserController implements EndpointGroup {
             throw new IllegalArgumentException("You can only update your own account.");
         }
         UserUpdateDTO updateDTO = ctx.bodyAsClass(UserUpdateDTO.class);
-        User updatedUser = userService.update(id, updateDTO.name(), updateDTO.email());
+        User updatedUser = userService.update(id, updateDTO);
 
         ctx.json(UserMapper.toResponse(updatedUser));
     }

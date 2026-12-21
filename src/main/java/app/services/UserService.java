@@ -3,6 +3,7 @@ package app.services;
 import app.daos.user.UserDAO;
 import app.dtos.user.LoginRequestDTO;
 import app.dtos.user.RegisterRequestDTO;
+import app.dtos.user.UserUpdateDTO;
 import app.entities.User;
 import app.exceptions.ApiException;
 import app.mappers.UserMapper;
@@ -89,22 +90,41 @@ public class UserService {
 
     // ===== Update =====
 
-    public User update(Integer userId, String newName, String newEmail) {
+    public User update(Integer userId, UserUpdateDTO dto) {
+        List<String> validationErrors = UserValidator.validateProfile(dto);
+        if (!validationErrors.isEmpty()) {
+            throw new IllegalArgumentException(String.join(", ", validationErrors));
+        }
+
         User user = getById(userId);
 
-        if (newEmail != null && !newEmail.isBlank()) {
-            String normalized = User.normalize(newEmail);
+        if (dto.email() != null && !dto.email().isBlank()) {
+            String normalized = User.normalize(dto.email());
             User existing = userDao.getUserByEmail(normalized);
             if (existing != null && !existing.getId().equals(userId)) {
                 throw new ApiException(HttpStatus.CONFLICT, "An account with this email already exists.");
             }
             user.setEmail(normalized);
         }
-        if (newName != null && !newName.isBlank()) {
-            user.setName(newName);
+        if (dto.name() != null && !dto.name().isBlank()) {
+            user.setName(dto.name());
         }
 
+        // Optional profile fields: null = unchanged, blank = cleared
+        if (dto.bornAt() != null)     user.setBornAt(cleanOptional(dto.bornAt()));
+        if (dto.residence() != null)  user.setResidence(cleanOptional(dto.residence()));
+        if (dto.education() != null)  user.setEducation(cleanOptional(dto.education()));
+        if (dto.occupation() != null) user.setOccupation(cleanOptional(dto.occupation()));
+        if (dto.bio() != null)        user.setBio(cleanOptional(dto.bio()));
+        if (dto.imageUrl() != null)   user.setImageUrl(cleanOptional(dto.imageUrl()));
+
         return userDao.update(user);
+    }
+
+    // Trims the text. An empty text becomes null, so "no value" is always stored the same way.
+    private String cleanOptional(String value) {
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     // ===== Delete =====

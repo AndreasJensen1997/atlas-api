@@ -196,7 +196,7 @@ public class UserEndpointTest {
 
         // An empty text clears the field; a field that is left out (null) stays as it was
         UserUpdateDTO cleared = new UserUpdateDTO(
-                "Updated Name", "updated.email@test.com", "", "", null, null, null, null, null);
+                "Updated Name", "updated.email@test.com", "", null, null, null, null, null, null);
 
         given().header("Authorization", userToken).contentType(ContentType.JSON).body(cleared)
                 .when().put("/users/" + userId)

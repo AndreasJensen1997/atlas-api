@@ -168,7 +168,7 @@ public class ApplicationConfig implements EndpointGroup {
         // ===== EntityList =====
         EntityListDAO entityListDAO = new EntityListDAO(emf);
         EntityListMapper entityListMapper = new EntityListMapper();
-        EntityListService entityListService = new EntityListService(entityListDAO, userService, entityListMapper);
+        EntityListService entityListService = new EntityListService(entityListDAO, userService, entityListMapper, imageService);
         entityListController = new EntityListController(entityListService, entityListMapper);
 
         // ===== Notification =====

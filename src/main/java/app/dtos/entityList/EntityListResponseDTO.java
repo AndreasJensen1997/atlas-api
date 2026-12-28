@@ -13,6 +13,7 @@ public record EntityListResponseDTO(
         LocalDate updatedAt,
         Integer itemAmount,
         Visibility visibility,
-        List<EntityListItemDTO> items
+        List<EntityListItemDTO> items,
+        String imageUrl
 ) {
 }

@@ -19,13 +19,15 @@ public class EntityListService {
     EntityListDAO entityListDAO;
     UserService userService;
     EntityListMapper entityListMapper;
+    ImageService imageService;
 
     // ===== Constructor =====
 
-    public EntityListService(EntityListDAO entityListDAO, UserService userService, EntityListMapper entityListMapper) {
+    public EntityListService(EntityListDAO entityListDAO, UserService userService, EntityListMapper entityListMapper, ImageService imageService) {
         this.entityListDAO = entityListDAO;
         this.userService = userService;
         this.entityListMapper = entityListMapper;
+        this.imageService = imageService;
     }
 
     // ===== Create =====
@@ -33,6 +35,7 @@ public class EntityListService {
     public EntityList createEntityList(EntityListRequestDTO dto, int userId) {
         User owner = userService.getById(userId);
         EntityList newEntityList = entityListMapper.toEntity(dto, owner);
+        newEntityList.setImageUrl(imageService.validateOwnedUrl(dto.imageUrl(), userId));
 
         return entityListDAO.create(newEntityList);
     }
@@ -69,9 +72,13 @@ public class EntityListService {
     public EntityList update(Integer entityListId, EntityListRequestDTO dto, int userId) {
         EntityList entityList = getById(entityListId, userId);
 
+        String oldImageUrl = entityList.getImageUrl();
+        String newImageUrl = imageService.validateOwnedUrl(dto.imageUrl(), userId);
+
         entityList.setTitle(dto.title());
         entityList.setSubtitle(dto.subtitle());
         entityList.setVisibility(dto.visibility());
+        entityList.setImageUrl(newImageUrl);
 
         if (dto.items() != null) {
             entityList.clearAllItems();
@@ -84,7 +91,13 @@ public class EntityListService {
             }
         }
 
-        return entityListDAO.update(entityList);
+        EntityList updated = entityListDAO.update(entityList);
+
+        // The image was replaced or removed: the old file is no longer used by anything
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+            imageService.deleteQuietly(oldImageUrl);
+        }
+        return updated;
     }
 
     public EntityList addItemToList(Integer entityListId, String itemText, int userId) {
@@ -117,5 +130,6 @@ public class EntityListService {
         EntityList entityList = getById(entityListId, userId);
 
         entityListDAO.delete(entityList.getId());
+        imageService.deleteQuietly(entityList.getImageUrl());
     }
 }

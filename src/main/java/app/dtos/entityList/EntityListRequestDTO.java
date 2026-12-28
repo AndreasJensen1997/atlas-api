@@ -9,6 +9,11 @@ public record EntityListRequestDTO(
         String title,
         String subtitle,
         Visibility visibility,
-        List<String> items
+        List<String> items,
+        String imageUrl
 ) {
+    // Without an image
+    public EntityListRequestDTO(String title, String subtitle, Visibility visibility, List<String> items) {
+        this(title, subtitle, visibility, items, null);
+    }
 }

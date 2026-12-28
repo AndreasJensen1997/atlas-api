@@ -47,7 +47,8 @@ public class EntityListMapper {
                 entity.getUpdatedAt(),
                 entity.getItemAmount(),
                 entity.getVisibility(),
-                itemDTOs
+                itemDTOs,
+                entity.getImageUrl()
         );
     }
 

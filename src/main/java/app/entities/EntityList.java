@@ -32,6 +32,10 @@ public class EntityList {
     private LocalDate updatedAt;
     private int itemAmount;
 
+    // URL of an uploaded image, e.g. /uploads/12/<uuid>.png (the file itself lives on disk)
+    @Setter
+    private String imageUrl;
+
     @Setter
     @Enumerated(EnumType.STRING)
     private Visibility visibility;

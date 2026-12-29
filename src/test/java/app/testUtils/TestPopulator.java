@@ -41,7 +41,7 @@ public final class TestPopulator {
         try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
             try {
-                em.createNativeQuery("TRUNCATE TABLE GeminiPrompt,devlog,mention, timecapsule, story, place, person, memory, entityList, fragment, artifact, artifacttype, chapter, users RESTART IDENTITY CASCADE").executeUpdate();
+                em.createNativeQuery("TRUNCATE TABLE GeminiPrompt,devlog,mention, timecapsule, story, place, person, memory, entityList, journal, fragment, artifact, artifacttype, chapter, users RESTART IDENTITY CASCADE").executeUpdate();
             } catch (PersistenceException e) {
                 // Ignores error if tables don't exist yet on first boot
             }

@@ -16,6 +16,8 @@ final class EntityRegistry {
         configuration.addAnnotatedClass(Fragment.class);
         configuration.addAnnotatedClass(EntityList.class);
         configuration.addAnnotatedClass(EntityListItem.class);
+        configuration.addAnnotatedClass(Journal.class);
+        configuration.addAnnotatedClass(JournalEntry.class);
         configuration.addAnnotatedClass(Memory.class);
         configuration.addAnnotatedClass(Mention.class);
         configuration.addAnnotatedClass(ArtifactType.class);

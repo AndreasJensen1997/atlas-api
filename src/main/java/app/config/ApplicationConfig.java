@@ -48,6 +48,7 @@ public class ApplicationConfig implements EndpointGroup {
     FragmentController fragmentController;
     MentionController mentionController;
     EntityListController entityListController;
+    JournalController journalController;
     UserController userController;
     DevlogController devlogController;
     NotificationController notificationController;
@@ -171,6 +172,12 @@ public class ApplicationConfig implements EndpointGroup {
         EntityListService entityListService = new EntityListService(entityListDAO, userService, entityListMapper, imageService);
         entityListController = new EntityListController(entityListService, entityListMapper);
 
+        // ===== Journal =====
+        JournalDAO journalDAO = new JournalDAO(emf);
+        JournalMapper journalMapper = new JournalMapper();
+        JournalService journalService = new JournalService(journalDAO, userService, journalMapper, imageService);
+        journalController = new JournalController(journalService, journalMapper);
+
         // ===== Notification =====
         NotificationDAO notificationDAO = new NotificationDAO(emf);
         NotificationMapper notificationMapper = new NotificationMapper();
@@ -210,6 +217,7 @@ public class ApplicationConfig implements EndpointGroup {
             fragmentController.addEndpoints();
             mentionController.addEndpoints();
             entityListController.addEndpoints();
+            journalController.addEndpoints();
             userController.addEndpoints();
             devlogController.addEndpoints();
             notificationController.addEndpoints();

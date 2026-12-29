@@ -92,6 +92,18 @@ public class JournalController extends AbstractController<JournalRequestDTO, Jou
         return journalMapper.toResponseDTO(entity);
     }
 
+    // The list of journals leaves out the entries: an overview only needs the count
+    @Override
+    public void getAllById(Context ctx) {
+        Integer userId = getUserIdOrThrow(ctx);
+
+        List<JournalResponseDTO> summaries = fetchAllByUserId(userId).stream()
+                .map(journalMapper::toSummaryDTO)
+                .toList();
+
+        ctx.status(HttpStatus.OK).json(summaries);
+    }
+
     // ===== Entry Handlers =====
 
     // Each of these returns the whole journal, so the client gets the new entry list in one answer

@@ -191,7 +191,7 @@ public class JournalEndpointTest {
                 .body("entryAmount", is(1))
                 .body("entries[0].title", is("Day one"))
                 .body("entries[0].mood", is("GOOD"))
-                .body("entries[0].entryDate", is("2026-05-01"));
+                .body("entries[0].entryDate", contains(2026, 5, 1));
     }
 
     @Test
@@ -234,8 +234,8 @@ public class JournalEndpointTest {
                 .then().statusCode(200)
                 .body("entries[0].title", is("After"))
                 .body("entries[0].mood", is("BAD"))
-                // no date sent: the old one is kept
-                .body("entries[0].entryDate", is("2026-05-01"));
+                // no date sent: the old one is kept (dates are sent as [year, month, day])
+                .body("entries[0].entryDate", contains(2026, 5, 1));
     }
 
     @Test

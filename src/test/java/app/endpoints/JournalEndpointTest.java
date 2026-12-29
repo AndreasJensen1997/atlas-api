@@ -128,6 +128,19 @@ public class JournalEndpointTest {
     }
 
     @Test
+    void getAll_LeavesOutEntriesButKeepsTheCount() {
+        int id = createJournal(userToken, "Life");
+        given().header("Authorization", userToken).contentType(ContentType.JSON).body(entry("One"))
+                .when().post("/journals/" + id + "/entries").then().statusCode(201);
+
+        given().header("Authorization", userToken)
+                .when().get("/journals")
+                .then().statusCode(200)
+                .body("[0].entryAmount", is(1))
+                .body("[0].entries", hasSize(0));
+    }
+
+    @Test
     void getById_OtherUsersJournal_Returns404() {
         int id = createJournal(otherUserToken, "Secret");
 

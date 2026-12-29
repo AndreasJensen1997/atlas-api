@@ -63,4 +63,20 @@ public class JournalMapper {
                 entryDTOs
         );
     }
+
+    // For overviews: the journal without its entries (entryAmount still tells how many there are)
+    public JournalResponseDTO toSummaryDTO(Journal entity) {
+        return new JournalResponseDTO(
+                entity.getId(),
+                entity.getTitle(),
+                entity.getSubtitle(),
+                entity.getCreatedAt(),
+                entity.getUpdatedAt(),
+                entity.getEntryAmount(),
+                entity.getJournalType(),
+                entity.getVisibility(),
+                entity.getImageUrl(),
+                Collections.emptyList()
+        );
+    }
 }
